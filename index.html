@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nuestra pequeña carta 💙</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Quicksand',sans-serif;
+
+background-image:url("image_762f3063.png");
+
+background-size:cover;
+
+background-position:center;
+
+background-repeat:no-repeat;
+
+background-attachment:fixed;
+
+overflow-x:hidden;
+
+min-height:100vh;
+
+}
+
+/* Oscurece ligeramente el fondo */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+background:rgba(0,70,120,.12);
+
+z-index:-3;
+
+}
+
+/* Burbujitas */
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+background-image:
+
+radial-gradient(circle,#ffffff90 2px,transparent 3px),
+
+radial-gradient(circle,#bfefff70 4px,transparent 5px),
+
+radial-gradient(circle,#ffffff70 6px,transparent 7px);
+
+background-size:220px 220px;
+
+animation:bubbles 28s linear infinite;
+
+opacity:.45;
+
+z-index:-2;
+
+}
+
+@keyframes bubbles{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+100%{
+
+transform:translateY(-250px);
+
+}
+
+}
+
+.screen{
+
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+min-height:100vh;
+
+padding:40px 20px;
+
+}
+
+
+.active{
+
+display:flex;
+
+}
+
+/* Pantalla contraseña */
+
+#passwordScreen h2{
+
+font-family:'Playfair Display',serif;
+
+font-size:42px;
+
+font-weight:bold;
+
+color:white;
+
+margin-bottom:10px;
+
+text-shadow:0 0 18px rgba(0,120,255,.6);
+
+}
+
+#passwordScreen p{
+
+color:white;
+
+font-size:18px;
+
+margin-bottom:20px;
+
+}
+
+.password-box{
+
+background:rgba(255,255,255,.2);
+
+backdrop-filter:blur(12px);
+
+padding:40px;
+
+border-radius:30px;
+
+border:2px solid rgba(255,255,255,.35);
+
+box-shadow:0 15px 35px rgba(0,70,140,.25);
+
+text-align:center;
+
+max-width:420px;
+
+width:90%;
+
+}
+
+.password-box input{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+outline:none;
+
+border-radius:15px;
+
+font-size:20px;
+
+font-family:'Quicksand';
+
+text-align:center;
+
+margin-top:15px;
+
+background:white;
+
+color:#2168b4;
+
+font-weight:bold;
+
+}
+
+.password-box input::placeholder{
+
+color:#6ea8df;
+
+}
+
+.notepad{
+
+background:rgba(255,255,255,.90);
+
+backdrop-filter:blur(14px);
+
+-webkit-backdrop-filter:blur(14px);
+
+border-radius:30px;
+
+padding:40px;
+
+width:min(92%,700px);
+
+margin:40px auto;
+
+border:2px solid rgba(255,255,255,.6);
+
+box-shadow:0 20px 45px rgba(0,90,180,.25);
+
+animation:fadeIn .8s;
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.notepad h3{
+
+font-family:'Playfair Display',serif;
+
+font-size:34px;
+
+text-align:center;
+
+font-weight:700;
+
+margin-bottom:12px;
+
+color:#1b75bc;
+
+}
+
+.notepad h4{
+
+font-family:'Playfair Display',serif;
+
+font-size:25px;
+
+text-align:center;
+
+font-weight:700;
+
+margin-bottom:25px;
+
+color:#2b84d8;
+
+}
+
+.notepad p{
+
+font-size:18px;
+
+line-height:1.9;
+
+color:#35587c;
+
+max-width:60ch;
+
+margin:0 auto 18px auto;
+
+text-align:justify;
+
+}
+
+.btn-container{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-top:20px;
+
+gap:15px;
+
+}
+
+.btn{
+
+background:linear-gradient(135deg,#67c9ff,#7bdcff,#57aef8);
+
+border:none;
+
+padding:12px 25px;
+
+border-radius:16px;
+
+cursor:pointer;
+
+font-size:16px;
+
+font-weight:bold;
+
+color:white;
+
+font-family:'Quicksand';
+
+transition:.35s;
+
+box-shadow:0 10px 25px rgba(0,120,255,.25);
+
+}
+
+.btn:hover{
+
+transform:translateY(-3px) scale(1.03);
+
+box-shadow:0 15px 30px rgba(0,120,255,.35);
+
+}
+
+img{
+
+border-radius:18px;
+
+box-shadow:0 12px 25px rgba(0,90,180,.25);
+
+}
+
+.carousel{
+
+position:relative;
+
+width:90%;
+
+max-width:500px;
+
+margin:25px auto;
+
+overflow:hidden;
+
+border-radius:18px;
+
+box-shadow:0 15px 30px rgba(0,90,180,.25);
+
+}
+
+.carousel-track{
+
+display:flex;
+
+transition:transform .6s ease;
+
+}
+
+.carousel-track img{
+
+width:100%;
+
+flex-shrink:0;
+
+object-fit:cover;
+
+}
+
+.carousel-btn{
+
+position:absolute;
+
+top:50%;
+
+transform:translateY(-50%);
+
+background:rgba(46,132,220,.8);
+
+color:white;
+
+border:none;
+
+padding:12px;
+
+border-radius:50%;
+
+cursor:pointer;
+
+font-size:18px;
+
+transition:.3s;
+
+}
+
+.carousel-btn:hover{
+
+background:#1469c8;
+
+}
+
+.prev{
+
+left:10px;
+
+}
+
+.next{
+
+right:10px;
+
+}
+@media (max-width:768px){
+
+.notepad{
+
+width:94%;
+
+padding:22px;
+
+margin:20px auto;
+
+}
+
+.notepad h3{
+
+font-size:25px;
+
+}
+
+.notepad h4{
+
+font-size:21px;
+
+}
+
+.notepad p{
+
+font-size:16px;
+
+line-height:1.8;
+
+}
+
+.btn-container{
+
+flex-direction:column;
+
+}
+
+.btn{
+
+width:100%;
+
+}
+
+} 
+
+@keyframes aparecerVideo{
+
+    0%{
+        opacity:0;
+        transform:translateY(40px) scale(.95);
+    }
+
+    60%{
+        opacity:1;
+        transform:translateY(-8px) scale(1.02);
+    }
+
+    100%{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+}
+
+.music-control{
+    position:fixed;
+    top:18px;
+    left:18px;
+    z-index:9999;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    padding:10px 16px;
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,.25);
+
+    color:white;
+    font-weight:600;
+    font-size:15px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.18);
+}
+
+.music-control button{
+    width:38px;
+    height:38px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+
+    background:#53b7ff;
+    color:white;
+    font-size:17px;
+
+    transition:.3s;
+}
+
+.music-control button:hover{
+    transform:scale(1.08);
+    background:#2c96e8;
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- ========================= -->
+<!-- PANTALLA DE CONTRASEÑA -->
+<!-- ========================= -->
+
+<div id="passwordScreen" class="screen active">
+
+<div class="password-box">
+
+<h2> Felices <br>
+     8 meses </h2>
+
+<p>Escribe la palabra secreta <br>
+    pista: Apodo que te encanta. (todo en minusculas)...</p>
+
+<input
+type="password"
+id="passwordInput"
+placeholder="Contraseña">
+
+<br><br>
+
+<button class="btn" onclick="checkPassword()">
+
+entrar al regalo. 
+
+</button>
+
+</div>
+
+</div>
+
+<audio id="musica" loop>
+    <source src="JVKE.mp3" type="audio/mpeg">
+</audio>
+<div class="music-control">
+
+    <span>🎵 Pulsa canción</span>
+
+    <button id="musicBtn" onclick="toggleMusic()">
+        ▶
+    </button>
+
+</div>
+
+<!-- ========================= -->
+<!-- CARTA -->
+<!-- ========================= -->
+
+<div id="notepadScreen" class="screen">
+
+<div class="notepad" id="page1">
+
+    <p>
+<b>07 de julio del 2026</b><br><br>
+
+<b>Mi niño hermoso:</b><br><br>
+
+Hago esta carta con mucho amor para celebrar nuestros <b>8 mesesitos</b> juntos. No sabes lo feliz que me he sentido todo este tiempo estando a tu lado. Soy afortunada de tener un novio tan hermoso y perfecto como tú.<br>
+
+Sé que hemos pasado por momentos difíciles, hemos tenido discusiones e indiferencias, pero, a pesar de todo eso, siempre me sentiré profundamente enamorada de ti y nunca querré estar con alguien que no seas tú.
+
+Sé que llego a ser complicada, estresante y algo cansona, y no busco darte más excusas de eso. Solo quiero que sepas que trato de cambiar todos esos defectos míos porque quiero un futuro a tu lado y no quiero que te aburras de mí.<br><br>
+
+Te amo, mi amor, más de lo que puedo explicar y más de lo que te puedes imaginar. Vivo por ti y te juro que no miento cuando digo que no me veo sin ti. Eres mi todo, mi motor, mi refugio, mi luz, mi lugar seguro y mi vida... Sin ti no soy nada.<br>
+
+Y te agradezco por ser tan amoroso, detallista y atento; por todo eso que me das (las salidas, la comida, los regalos, todo lo que haces por verme, por compartir tiempo conmigo, por tus besos, tus picos, tus halagos, tus abrazos y tus momentos de pasión jijiji); por tu paciencia y por ser comprensivo conmigo; por aguantar cada berrinche y drama que hago; por darme amor, aunque sea insoportable, y por todas tus atenciones.<br><br>
+
+Eres un niño precioso, con unos ojos, labios, cejas, nariz, cabello, cuerpo y manos PERFECTOS, y me encanta poder tocar y ver cada parte de ti. Soy adicta a ti y estoy loca de amor por ti. Amo que seas mi niño chiquito, mi bebetito, mi novio, mi mejor amigo, mi futuro esposo, mi hombre y mi alma gemela.<br><br>
+
+En estos <b>8 meses</b> te pinky prometo que te amaré por toda la vida que me queda y, en las otras vidas, si es posible. Siempre serás tú. Mi alma está marcada por ti y nunca veré a nadie más como te veo a ti.<br>
+
+Gracias por hacerme feliz... Quisiera saber si yo también te hago feliz, si te he hecho sentir amado. Dime si quieres que cambie algo en mí, si he sido la novia que te mereces y si me amas mucho, por favor.<br><br>
+
+Ya con eso, quiero decirte que <b>TE AMOOO</b> (otra vez) y que <b>MUCHAS GRACIASSS</b> por todos estos meses.<br><br>
+
+<b>MUAKKK, beshitos, bombóm.</b> 
+</p>
+
+</p>
+
+<div class="btn-container">
+
+<button class="btn" onclick="goBack()">
+
+Volver al Inicio
+
+</button>
+
+<button class="btn" onclick="nextPage(2)">
+
+➡ Siguiente
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- PÁGINA 3 -->
+<!-- ========================= -->
+
+<div class="notepad" id="page2" style="display:none;text-align:center;">
+
+<h3>Los mejores momentos juntos</h3>
+
+
+<div class="carousel">
+
+<div class="carousel-track" id="carouselTrack">
+
+<img src="momentoamor1.jpeg" alt="Recuerdo 1">
+
+<img src="momentoamor2.jpeg" alt="Recuerdo 2">
+
+<img src="momentoamor3.jpeg" alt="Recuerdo 3">
+
+<img src="momentoamor4.jpeg" alt="Recuerdo 4">
+
+</div>
+
+<button class="carousel-btn prev" onclick="moveSlide(-1)"> &#10094;
+
+</button>
+
+<button class="carousel-btn next" onclick="moveSlide(1)"> &#10095;
+
+</button>
+
+</div>
+
+<br>
+
+<p style="font-size:17px;">
+
+<b>Cada uno de estos momentos los tengo marcados
+
+en mi corazón y me recuerdan lo afortunda
+
+que soy al tenerte en mi vida amorcito. Gachas 
+
+por todo lo que me das y lo feliz que me haces sentir.</b>  
+
+</p>
+
+<div class="btn-container">
+
+<button class="btn" onclick="prevPage(1)">
+⬅ Anterior
+</button>
+
+<button class="btn" onclick="nextPage(3)">
+➡ Siguiente
+</button>
+
+</div>
+
+</div> <!-- ESTE CIERRA page2 -->
+
+<div class="notepad" id="page3" style="display:none;text-align:center;">
+<h3>Mensajito</h3>
+
+<video controls
+style="
+width:90%;
+max-width:380px;
+display:block;
+margin:25px auto;
+border-radius:20px;
+position:relative;
+z-index:1000;
+pointer-events:auto;
+box-shadow:
+0 0 20px rgba(70,170,255,.35),
+0 0 40px rgba(120,210,255,.25),
+0 18px 35px rgba(0,120,255,.30);
+opacity:0;
+transform:translateY(40px) scale(.95);
+animation:aparecerVideo 1.2s ease forwards;
+">
+    <source src="video.mp4" type="video/mp4">
+</video>
+
+<div class="btn-container">
+
+<button class="btn" onclick="prevPage(2)">
+
+⬅ Anterior
+
+</button>
+
+<button class="btn" onclick="goBack()">
+
+Fin 
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+// =========================
+// CARRUSEL
+// =========================
+
+let currentSlide = 0;
+
+function moveSlide(direction){
+
+const track = document.getElementById("carouselTrack");
+
+const slides = track.children.length;
+
+currentSlide += direction;
+
+if(currentSlide < 0){
+
+currentSlide = slides - 1;
+
+}
+
+if(currentSlide >= slides){
+
+currentSlide = 0;
+
+}
+
+track.style.transform = `translateX(-${currentSlide*100}%)`;
+
+}
+
+// =========================
+// CONTRASEÑA
+// =========================
+
+const correctPassword = "papasitodueñodemiculote";
+
+function checkPassword(){
+
+const input = document
+.getElementById("passwordInput")
+.value
+.trim()
+.toLowerCase();
+
+if(input === correctPassword){
+
+document
+.getElementById("passwordScreen")
+.classList
+.remove("active");
+
+document
+.getElementById("notepadScreen")
+.classList
+.add("active");
+
+showPage(1);
+
+const musica = document.getElementById("musica");
+musica.volume = 0.08; 
+
+}else{
+
+alert("Contraseña incorrecta amorcito, intenta de nuevo.");
+
+document
+.getElementById("passwordInput")
+.value="";
+
+}
+
+}
+
+// También permite presionar ENTER
+
+document
+.getElementById("passwordInput")
+.addEventListener("keypress",function(e){
+
+if(e.key==="Enter"){
+
+checkPassword();
+
+}
+
+});
+
+// =========================
+// VOLVER AL INICIO
+// =========================
+
+function goBack(){
+
+document
+.getElementById("notepadScreen")
+.classList
+.remove("active");
+
+document
+.getElementById("passwordScreen")
+.classList
+.add("active");
+
+document
+.getElementById("passwordInput")
+.value="";
+
+}
+
+// =========================
+// PÁGINAS
+// =========================
+
+function showPage(n){
+
+const pages=document.querySelectorAll(".notepad");
+
+pages.forEach(page=>{
+
+page.style.display="none";
+
+});
+
+document.getElementById("page"+n).style.display="block";
+
+}
+
+function nextPage(n){
+
+showPage(n);
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+}
+
+function prevPage(n){
+
+showPage(n);
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+}
+function toggleMusic(){
+
+    const musica = document.getElementById("musica");
+    const btn = document.getElementById("musicBtn");
+
+    if(musica.paused){
+
+        musica.play();
+        btn.innerHTML = "⏸";
+
+    }else{
+
+        musica.pause();
+        btn.innerHTML = "▶";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
